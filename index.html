@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="ja" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sabajin Roblox Script — infinitycheats.gg (Parody)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            space: '#09040e',
+            panel: '#12081c',
+            neon: '#ff2a9d',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* ダーク宇宙パープル背景とグリッド演出 */
+    body {
+      background-color: #09040e;
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(236, 72, 153, 0.16), transparent 42%),
+        radial-gradient(circle at 82% 28%, rgba(139, 92, 246, 0.14), transparent 45%),
+        linear-gradient(to bottom, rgba(18, 8, 28, 0.92), rgba(9, 4, 14, 0.98));
+      overflow-x: hidden;
+    }
+
+    .grid-overlay {
+      background-image:
+        linear-gradient(rgba(236, 72, 153, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(236, 72, 153, 0.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.7) 25%, black 80%);
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(10px) rotate(12deg); }
+    }
+
+    .flake {
+      animation: floatSlow 7s ease-in-out infinite;
+    }
+
+    .btn-neon {
+      background: linear-gradient(135deg, #ff2a9d 0%, #db2777 55%, #be185d 100%);
+      box-shadow: 0 0 24px rgba(255, 42, 157, 0.35);
+    }
+
+    .btn-neon:hover {
+      filter: brightness(1.1);
+      box-shadow: 0 0 32px rgba(255, 42, 157, 0.55);
+    }
+
+    .display-title {
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-100 antialiased selection:bg-pink-500/30 selection:text-pink-200">
+  <!-- 背景装飾（グリッド＆雪/星パーティクル） -->
+  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+    <div class="grid-overlay absolute inset-0"></div>
+    <span class="flake absolute left-[12%] top-[18%] text-xs text-pink-200/30">❄</span>
+    <span class="flake absolute left-[74%] top-[14%] text-sm text-white/25" style="animation-delay: -2s;">✦</span>
+    <span class="flake absolute left-[88%] top-[46%] text-xs text-pink-300/30" style="animation-delay: -4s;">❄</span>
+    <span class="flake absolute left-[28%] top-[68%] text-xs text-white/20" style="animation-delay: -1.5s;">✦</span>
+    <span class="flake absolute left-[62%] top-[78%] text-sm text-pink-200/25" style="animation-delay: -5s;">❄</span>
+  </div>
+
+  <!-- スティッキーヘッダー -->
+  <header class="sticky top-0 z-40 border-b border-pink-500/20 bg-[#0d0615]/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+      <!-- 左: インフィニティロゴ -->
+      <div class="flex items-center gap-5">
+        <a href="#top" class="flex items-center gap-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-500">
+          <svg class="h-8 w-11" viewBox="0 0 64 36" fill="none" aria-label="InfinityCheats Parody Logo">
+            <defs>
+              <linearGradient id="infGrad" x1="0" y1="0" x2="64" y2="36" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38bdf8" />
+                <stop offset="50%" stop-color="#ff2a9d" />
+                <stop offset="100%" stop-color="#a855f7" />
+              </linearGradient>
+            </defs>
+            <path d="M19 9C11.5 9 6 13.3 6 18s5.5 9 13 9c7.8 0 11.8-6.4 15.5-10.5C38.2 12.4 42.2 9 48 9c6.6 0 11 4.2 11 9s-4.4 9-11 9c-5.8 0-9.8-3.4-13.5-7.5C30.8 15.4 26.8 9 19 9Z" stroke="url(#infGrad)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="hidden text-[10px] font-bold uppercase tracking-widest text-pink-300/80 sm:inline">PARODY</span>
+        </a>
+
+        <!-- ナビゲーション -->
+        <nav class="hidden items-center gap-5 text-xs font-medium text-slate-300 lg:flex" aria-label="Main navigation">
+          <a href="#top" class="transition hover:text-white">Home</a>
+          <a href="#product" class="text-white transition hover:text-pink-300">Products</a>
+          <a href="#about-tabs" class="transition hover:text-white">Finder</a>
+          <a href="#about-tabs" class="inline-flex items-center gap-1.5 transition hover:text-white">
+            <span class="h-2 w-2 rounded-full bg-emerald-400"></span>Status
+          </a>
+          <button type="button" data-toast="Daily Spin is disabled in Parody mode 🎰" class="transition hover:text-white">Spin</button>
+          <button type="button" data-toast="Xmas event: 100% fake discounts 🎄" class="transition hover:text-white">Xmas</button>
+          <button type="button" data-toast="Affiliate link copied (not really) ✨" class="transition hover:text-white">Affiliate</button>
+          <button type="button" data-toast="24/7 Parody Support: Kira is AFK" class="transition hover:text-white">Support</button>
+        </nav>
+      </div>
+
+      <!-- 右: 検索・カート・キー・アカウント -->
+      <div class="flex items-center gap-2">
+        <button
+          id="search-btn"
+          type="button"
+          class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-200 transition hover:border-pink-400/50 hover:text-white"
+          aria-label="Search"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
+          </svg>
+        </button>
+
+        <button
+          id="header-cart-btn"
+          type="button"
+          class="relative flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs font-semibold text-white transition hover:border-pink-400/60"
+        >
+          <svg class="h-4 w-4 text-pink-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="20" r="1.5" /><circle cx="18" cy="20" r="1.5" />
+            <path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 7H6" />
+          </svg>
+          <span>Cart</span>
+          <span
+            id="cart-badge"
+            class="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-pink-500 px-1 text-[11px] font-bold text-white shadow"
+          >1</span>
+        </button>
+
+        <button
+          id="header-key-btn"
+          type="button"
+          class="hidden h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-200 transition hover:border-pink-400/50 sm:flex"
+          aria-label="Keys"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="7.5" cy="15.5" r="4.5" /><path d="m11.5 11.5 9-9M18 5l2.5 2.5M15.5 7.5 18 10" />
+          </svg>
+        </button>
+
+        <button
+          id="account-btn"
+          type="button"
+          class="btn-neon flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold text-white transition"
+        >
+          <span>Account</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="mx-auto max-w-7xl px-4 pt-6 pb-24 sm:px-6 lg:px-8">
+    <!-- パンくずリスト -->
+    <nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-2 text-xs text-slate-400">
+      <a href="#top" class="hover:text-pink-300">Home</a>
+      <span>&gt;</span>
+      <a href="#product" class="hover:text-pink-300">Products</a>
+      <span>&gt;</span>
+      <span class="font-medium text-slate-200">Sabajin Roblox Script</span>
+    </nav>
+
+    <!-- メイン2カラム -->
+    <section id="product" class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+      <!-- 左カラム: カルーセル・通知カード・信頼バッジ -->
+      <div class="space-y-5 lg:col-span-7">
+        <!-- カルーセル本体 -->
+        <div class="relative overflow-hidden rounded-2xl border border-pink-500/25 bg-[#11081c] shadow-2xl">
+          <div class="relative aspect-[16/10] w-full">
+            <!-- スライド1: 3D風ボックス（SVG） -->
+            <div data-slide="0" class="slide-item flex h-full w-full items-center justify-center bg-gradient-to-br from-[#170926] via-[#0c0514] to-[#22092e] p-6">
+              <svg class="h-full max-h-[380px] w-full" viewBox="0 0 640 380" fill="none" role="img" aria-label="Sabajin 3D Box Mockup">
+                <defs>
+                  <radialGradient id="ringA" cx="50%" cy="50%" r="50%">
+                    <stop offset="68%" stop-color="transparent" />
+                    <stop offset="82%" stop-color="#ff2a9d" stop-opacity="0.85" />
+                    <stop offset="92%" stop-color="#38bdf8" stop-opacity="0.85" />
+                    <stop offset="100%" stop-color="transparent" />
+                  </radialGradient>
+                  <linearGradient id="boxFront" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#1e1b29" />
+                    <stop offset="100%" stop-color="#0b0812" />
+                  </linearGradient>
+                </defs>
+                <circle cx="205" cy="190" r="120" fill="url(#ringA)" opacity="0.7" />
+                <circle cx="435" cy="190" r="120" fill="url(#ringA)" opacity="0.7" />
+                <ellipse cx="320" cy="336" rx="135" ry="18" fill="#000000" opacity="0.65" />
+                <!-- 3Dボックス側面 -->
+                <polygon points="402,88 436,104 436,312 402,328" fill="#130d1d" stroke="#ffffff" stroke-opacity="0.14" />
+                <!-- 3Dボックス正面 -->
+                <rect x="238" y="72" width="164" height="256" rx="10" fill="url(#boxFront)" stroke="#ff2a9d" stroke-opacity="0.45" stroke-width="1.5" />
+                <text x="320" y="120" text-anchor="middle" fill="#ffffff" font-size="28" font-weight="800" font-family="Inter, sans-serif">Sabajin</text>
+                <!-- SJ モノグラム -->
+                <text x="320" y="218" text-anchor="middle" fill="#ffffff" font-size="78" font-weight="900" letter-spacing="-4" font-family="Inter, sans-serif">SJ</text>
+                <path d="M275 152 L365 152" stroke="#ff2a9d" stroke-width="2" opacity="0.7" />
+                <text x="320" y="302" text-anchor="middle" fill="#f9a8d4" font-size="13" font-weight="600" letter-spacing="1.2" font-family="Inter, sans-serif">infinitycheats.gg // PARODY</text>
+              </svg>
+            </div>
+
+            <!-- スライド2: スプーファーUIモック -->
+            <div data-slide="1" class="slide-item hidden h-full w-full bg-[#120b1c] p-5">
+              <div class="flex h-full flex-col justify-between rounded-xl border border-white/10 bg-[#09060e] p-4 sm:p-6">
+                <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                  <span class="text-sm font-bold text-pink-300">Sabajin Spoofer HUD (Fake Preview)</span>
+                  <span class="rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[11px] text-emerald-300">100% Fake</span>
+                </div>
+                <div class="grid grid-cols-2 gap-3 py-4 sm:grid-cols-4">
+                  <div class="rounded-lg border border-white/10 bg-white/5 p-3">
+                    <div class="text-[11px] text-slate-400">Level</div>
+                    <div class="mt-1 text-lg font-extrabold text-white">9,999,999</div>
+                  </div>
+                  <div class="rounded-lg border border-white/10 bg-white/5 p-3">
+                    <div class="text-[11px] text-slate-400">Win Rate</div>
+                    <div class="mt-1 text-lg font-extrabold text-pink-400">100%</div>
+                  </div>
+                  <div class="rounded-lg border border-white/10 bg-white/5 p-3">
+                    <div class="text-[11px] text-slate-400">Status</div>
+                    <div class="mt-1 text-lg font-extrabold text-cyan-300">Non-Existent</div>
+                  </div>
+                  <div class="rounded-lg border border-white/10 bg-white/5 p-3">
+                    <div class="text-[11px] text-slate-400">Joke Meter</div>
+                    <div class="mt-1 text-lg font-extrabold text-amber-300">笑笑 MAX</div>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between text-xs text-slate-400">
+                  <span>@sabajin_parody • Roblox Rivals Mock</span>
+                  <span class="text-pink-300">偽物でーす笑笑</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- スライド3: スキンチェンジャーモック -->
+            <div data-slide="2" class="slide-item hidden h-full w-full items-center justify-center bg-gradient-to-tr from-[#160726] via-[#2b0c46] to-[#0b0514] p-6">
+              <div class="w-full max-w-md rounded-2xl border border-pink-400/30 bg-black/50 p-6 text-center backdrop-blur">
+                <div class="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-pink-500/20 text-2xl">🎭</div>
+                <h3 class="text-lg font-bold text-white">Cosmetic Unlock Preview</h3>
+                <p class="mt-2 text-xs text-slate-300">Mythical / Legendary / Non-Existent Skins (Parody Mock)</p>
+              </div>
+            </div>
+
+            <!-- スライド4: テクスチャモック -->
+            <div data-slide="3" class="slide-item hidden h-full w-full items-center justify-center bg-gradient-to-br from-[#0e071a] via-[#1f0d38] to-[#3b0d59] p-6">
+              <div class="w-full max-w-md rounded-2xl border border-purple-400/30 bg-black/50 p-6 text-center backdrop-blur">
+                <div class="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-purple-500/20 text-2xl">🌌</div>
+                <h3 class="text-lg font-bold text-white">Custom Sky & Map Mock</h3>
+                <p class="mt-2 text-xs text-slate-300">Neon Aurora preset • Local screenshot simulation only</p>
+              </div>
+            </div>
+
+            <!-- スライド5: キー発行モック -->
+            <div data-slide="4" class="slide-item hidden h-full w-full items-center justify-center bg-gradient-to-bl from-[#1a0724] via-[#11081c] to-[#09040e] p-6">
+              <div class="w-full max-w-md rounded-2xl border border-emerald-400/30 bg-black/50 p-6 text-center backdrop-blur">
+                <div class="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500/20 text-2xl">🔑</div>
+                <h3 class="text-lg font-bold text-white">Instant Fake Key Delivery</h3>
+                <p class="mt-2 font-mono text-xs text-emerald-300">SABAJIN-FAKE-XXXX-笑笑</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 前後ボタン -->
+          <button
+            id="prev-slide"
+            type="button"
+            aria-label="Previous slide"
+            class="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/60 text-white transition hover:border-pink-400 hover:bg-pink-500/30"
+          >‹</button>
+          <button
+            id="next-slide"
+            type="button"
+            aria-label="Next slide"
+            class="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/60 text-white transition hover:border-pink-400 hover:bg-pink-500/30"
+          >›</button>
+
+          <!-- カウンター -->
+          <div id="slide-counter" class="absolute right-3 top-3 rounded-lg bg-black/75 px-2.5 py-1 text-xs font-semibold text-white">
+            1 / 5
+          </div>
+        </div>
+
+        <!-- 5サムネイル -->
+        <div class="grid grid-cols-5 gap-2.5" id="thumbnails">
+          <button type="button" data-thumb="0" class="thumb-btn overflow-hidden rounded-xl border-2 border-pink-500 bg-[#160b22] p-2 text-[10px] font-bold text-pink-200">SJ Box</button>
+          <button type="button" data-thumb="1" class="thumb-btn overflow-hidden rounded-xl border border-white/15 bg-[#160b22] p-2 text-[10px] font-semibold text-slate-300">HUD</button>
+          <button type="button" data-thumb="2" class="thumb-btn overflow-hidden rounded-xl border border-white/15 bg-[#160b22] p-2 text-[10px] font-semibold text-slate-300">Skins</button>
+          <button type="button" data-thumb="3" class="thumb-btn overflow-hidden rounded-xl border border-white/15 bg-[#160b22] p-2 text-[10px] font-semibold text-slate-300">Sky</button>
+          <button type="button" data-thumb="4" class="thumb-btn overflow-hidden rounded-xl border border-white/15 bg-[#160b22] p-2 text-[10px] font-semibold text-slate-300">Keys</button>
+        </div>
+
+        <!-- 在庫通知カード -->
+        <div class="flex flex-col items-start justify-between gap-4 rounded-2xl border border-white/10 bg-[#12081c]/90 p-4 sm:flex-row sm:items-center">
+          <p class="text-xs leading-relaxed text-slate-300 sm:text-sm">
+            Get a Discord DM from Kira when Sabajin Roblox Script is back in stock or its status changes.
+          </p>
+          <button
+            id="notify-btn"
+            type="button"
+            class="inline-flex shrink-0 items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-xs font-semibold text-white transition hover:border-pink-400/60"
+          >
+            <span>🔔</span>
+            <span id="notify-label">Notify me</span>
+          </button>
+        </div>
+
+        <!-- 3カラム信頼ストリップ -->
+        <div class="grid grid-cols-3 divide-x divide-white/10 overflow-hidden rounded-2xl border border-white/10 bg-[#12081c]/90 text-center">
+          <div class="flex flex-col items-center gap-1.5 px-2 py-4">
+            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-pink-500/15 text-pink-400">⚡</span>
+            <span class="text-[11px] font-medium text-slate-200 sm:text-xs">Instant delivery</span>
+          </div>
+          <div class="flex flex-col items-center gap-1.5 px-2 py-4">
+            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-pink-500/15 text-pink-400">🛡️</span>
+            <span class="text-[11px] font-medium text-slate-200 sm:text-xs">Secure checkout via Komerza</span>
+          </div>
+          <div class="flex flex-col items-center gap-1.5 px-2 py-4">
+            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-pink-500/15 text-pink-400">💬</span>
+            <span class="text-[11px] font-medium text-slate-200 sm:text-xs">24/7 Discord support</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右カラム: ステータス・価格・ライセンス・購入 -->
+      <div class="space-y-5 lg:col-span-5">
+        <!-- ステータスバッジ -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-300">
+            <span class="h-2 w-2 rounded-full bg-emerald-400"></span>IN STOCK
+          </span>
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-cyan-500/35 bg-cyan-500/10 px-3 py-1 text-xs font-semibold text-cyan-300">
+            <span class="h-2 w-2 rounded-full bg-cyan-400"></span>Working
+          </span>
+          <span class="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold text-slate-200">
+            Roblox Script
+          </span>
+        </div>
+
+        <!-- タイトル＆価格 -->
+        <div>
+          <h1 class="display-title text-4xl text-white sm:text-5xl">SABAJIN ROBLOX SCRIPT</h1>
+          <div class="mt-3 flex items-baseline gap-3">
+            <span id="price-display" class="text-4xl font-black text-[#ff2a9d]">$9.99</span>
+            <span id="license-label" class="text-sm font-medium text-slate-400">BETA Keys</span>
+          </div>
+        </div>
+
+        <!-- ライセンス選択 -->
+        <div class="rounded-2xl border border-white/10 bg-[#12081c]/90 p-4">
+          <div class="mb-3 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-400">
+            <span>CHOOSE YOUR LICENSE</span>
+            <span>4 options</span>
+          </div>
+
+          <div id="license-list" class="space-y-2.5">
+            <!-- 1. Premium Keys (Sold out) -->
+            <button
+              type="button"
+              disabled
+              class="flex w-full cursor-not-allowed items-center justify-between rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-left opacity-45"
+            >
+              <div class="flex items-center gap-3">
+                <span class="h-4 w-4 rounded-full border border-slate-500"></span>
+                <div>
+                  <div class="text-sm font-semibold text-slate-300">Premium Keys</div>
+                  <div class="text-xs text-rose-400">• Sold out</div>
+                </div>
+              </div>
+              <span class="text-sm font-bold text-slate-400">$7.49</span>
+            </button>
+
+            <!-- 2. BETA Keys (Default selected) -->
+            <button
+              type="button"
+              data-license="BETA Keys"
+              data-price="9.99"
+              class="license-option flex w-full items-center justify-between rounded-xl border-2 border-[#ff2a9d] bg-[#ff2a9d]/10 px-4 py-3 text-left transition"
+            >
+              <div class="flex items-center gap-3">
+                <span class="license-dot flex h-4 w-4 items-center justify-center rounded-full border-2 border-[#ff2a9d]">
+                  <span class="h-2 w-2 rounded-full bg-[#ff2a9d]"></span>
+                </span>
+                <div>
+                  <div class="text-sm font-bold text-white">BETA Keys</div>
+                  <div class="text-xs text-emerald-300">• 15 in stock</div>
+                </div>
+              </div>
+              <span class="text-sm font-extrabold text-pink-300">$9.99</span>
+            </button>
+
+            <!-- 3. Tester -->
+            <button
+              type="button"
+              data-license="Tester"
+              data-price="75.00"
+              class="license-option flex w-full items-center justify-between rounded-xl border border-white/10 bg-black/35 px-4 py-3 text-left transition hover:border-pink-400/50"
+            >
+              <div class="flex items-center gap-3">
+                <span class="license-dot flex h-4 w-4 items-center justify-center rounded-full border border-slate-500">
+                  <span class="hidden h-2 w-2 rounded-full bg-[#ff2a9d]"></span>
+                </span>
+                <div>
+                  <div class="text-sm font-bold text-white">Tester</div>
+                  <div class="text-xs text-amber-300">• Only 1 left</div>
+                </div>
+              </div>
+              <span class="text-sm font-extrabold text-white">$75.00</span>
+            </button>
+
+            <!-- 4. Tokens -->
+            <button
+              type="button"
+              data-license="Tokens"
+              data-price="7.49"
+              class="license-option flex w-full items-center justify-between rounded-xl border border-white/10 bg-black/35 px-4 py-3 text-left transition hover:border-pink-400/50"
+            >
+              <div class="flex items-center gap-3">
+                <span class="license-dot flex h-4 w-4 items-center justify-center rounded-full border border-slate-500">
+                  <span class="hidden h-2 w-2 rounded-full bg-[#ff2a9d]"></span>
+                </span>
+                <div>
+                  <div class="text-sm font-bold text-white">Tokens</div>
+                  <div class="text-xs text-emerald-300">• 11 in stock</div>
+                </div>
+              </div>
+              <span class="text-sm font-extrabold text-white">$7.49</span>
+            </button>
+          </div>
+
+          <!-- 数量ステッパー -->
+          <div class="mt-5 flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">QUANTITY</span>
+            <div class="inline-flex items-center rounded-xl border border-white/15 bg-black/50">
+              <button id="qty-minus" type="button" class="px-4 py-2 text-base font-bold text-slate-200 hover:text-white" aria-label="Decrease quantity">−</button>
+              <span id="qty-value" class="min-w-10 text-center text-sm font-bold text-white">1</span>
+              <button id="qty-plus" type="button" class="px-4 py-2 text-base font-bold text-slate-200 hover:text-white" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+
+          <!-- 購入・カートボタン -->
+          <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <button
+              id="buy-now-btn"
+              type="button"
+              class="btn-neon flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-extrabold text-white transition active:scale-[0.99]"
+            >
+              <span>⚡ Buy now</span>
+            </button>
+            <button
+              id="add-to-cart-btn"
+              type="button"
+              class="flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-5 py-3.5 text-sm font-bold text-white transition hover:border-pink-400/60 hover:bg-white/10 active:scale-[0.99]"
+            >
+              <span>🛒 Add to cart</span>
+            </button>
+          </div>
+
+          <!-- プロモバナー -->
+          <div class="mt-4 rounded-xl border border-pink-500/35 bg-pink-500/10 p-3.5 text-xs leading-relaxed text-slate-200">
+            <span class="font-bold text-pink-300">🎁 Free WAVE key (1 day)</span> with every new order from December 25, while supplies last. After you pay, <span class="font-semibold text-pink-300 underline">open a ticket in our Discord</span> with your order ID.
+          </div>
+        </div>
+
+        <!-- Kira キャラクターカード -->
+        <div class="flex items-center gap-4 rounded-2xl border border-white/10 bg-[#12081c]/90 p-4">
+          <svg class="h-16 w-16 shrink-0 rounded-xl border border-pink-500/30 bg-[#1b0b29]" viewBox="0 0 80 80" fill="none" role="img" aria-label="Kira anime-inspired portrait">
+            <circle cx="40" cy="28" r="16" fill="#f8fafc" />
+            <path d="M18 76c2-16 11-25 22-25s20 9 22 25" fill="#181226" />
+            <path d="M26 24c4-11 24-11 28 0 3 9-2 17-14 17s-17-8-14-17Z" fill="#f1f5f9" />
+            <circle cx="34" cy="29" r="2.2" fill="#0f172a" />
+            <circle cx="46" cy="29" r="2.2" fill="#0f172a" />
+            <path d="M36 36q4 3 8 0" stroke="#ff2a9d" stroke-width="2" stroke-linecap="round" />
+            <rect x="28" y="54" width="24" height="7" rx="3.5" fill="#ff2a9d" opacity="0.85" />
+          </svg>
+          <div>
+            <div class="flex items-center gap-1.5 text-xs font-bold text-emerald-300">
+              <span class="h-2 w-2 rounded-full bg-emerald-400"></span>KIRA
+            </div>
+            <p class="mt-1 text-xs leading-relaxed text-slate-300">
+              Your key shows up the second your payment clears, and it's emailed to you too.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Description / Reviews タブ -->
+    <section id="about-tabs" class="mt-14">
+      <div class="mb-5 inline-flex rounded-full border border-white/10 bg-[#12081c] p-1">
+        <button
+          id="tab-desc"
+          type="button"
+          class="rounded-full bg-[#ff2a9d] px-5 py-2 text-xs font-bold text-white transition"
+        >Description</button>
+        <button
+          id="tab-reviews"
+          type="button"
+          class="rounded-full px-5 py-2 text-xs font-bold text-slate-300 transition hover:text-white"
+        >Reviews</button>
+      </div>
+
+      <!-- Description パネル -->
+      <div id="panel-desc" class="rounded-2xl border border-white/10 bg-[#12081c]/90 p-6 sm:p-8">
+        <div class="text-xs font-bold uppercase tracking-widest text-pink-400">⚡ ABOUT THIS PRODUCT</div>
+        <h2 class="display-title mt-2 text-3xl text-white">SABAJIN ROBLOX SCRIPT</h2>
+        <div class="mt-5 whitespace-pre-line rounded-xl border border-pink-500/20 bg-black/40 p-5 text-base font-medium leading-relaxed text-slate-100">Sabajin Non existent script
+偽物でーす笑笑</div>
+      </div>
+
+      <!-- Reviews パネル -->
+      <div id="panel-reviews" class="hidden space-y-4 rounded-2xl border border-white/10 bg-[#12081c]/90 p-6 sm:p-8">
+        <h2 class="text-xl font-bold text-white">Parody Reviews (5.0 ★)</h2>
+        <div class="grid gap-4 md:grid-cols-2">
+          <div class="rounded-xl border border-white/10 bg-black/35 p-4 text-sm">
+            <div class="font-bold text-pink-300">T***o • ★★★★★</div>
+            <p class="mt-1 text-slate-300">本当に存在しなくて最高でした。偽物でーす笑笑</p>
+          </div>
+          <div class="rounded-xl border border-white/10 bg-black/35 p-4 text-sm">
+            <div class="font-bold text-pink-300">K***a • ★★★★★</div>
+            <p class="mt-1 text-slate-300">Fake receipt downloaded in 0.1s. 10/10 toy checkout.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- フッター -->
+  <footer class="border-t border-white/10 bg-[#07030b] py-10 text-xs text-slate-400">
+    <div class="mx-auto max-w-7xl px-4">
+      <div class="text-center">
+        <p class="font-semibold text-slate-200">Sabajin Parody Store — Fictional Joke / Toy Checkout Experience</p>
+        <p class="mt-1">No real payments, no malware, no real credentials, and not affiliated with infinitycheats.gg or Roblox.</p>
+      </div>
+
+      <!-- 最下部 Admin Gate（クライアント側ローカルパロディ認証: sabalove） -->
+      <div id="admin-gate" class="mx-auto mt-8 max-w-md rounded-2xl border border-white/10 bg-[#12081c]/80 p-4">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] font-bold uppercase tracking-widest text-pink-300/80">🔒 Admin Gate</span>
+          <span id="admin-gate-status" class="text-[11px] text-slate-500">Locked</span>
+        </div>
+        <form id="admin-gate-form" class="mt-3 flex flex-col gap-2 sm:flex-row">
+          <input
+            id="admin-password-input"
+            type="password"
+            autocomplete="off"
+            placeholder="Enter password..."
+            aria-label="Admin password"
+            class="flex-1 rounded-xl border border-white/15 bg-black/60 px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:border-pink-500 focus:outline-none"
+          />
+          <button
+            type="submit"
+            class="rounded-xl border border-pink-500/40 bg-pink-500/15 px-4 py-2 text-xs font-bold text-pink-200 transition hover:bg-pink-500/25"
+          >Unlock</button>
+          <button
+            id="open-admin-panel-btn"
+            type="button"
+            class="hidden rounded-xl border border-emerald-400/40 bg-emerald-500/15 px-4 py-2 text-xs font-bold text-emerald-200 transition hover:bg-emerald-500/25"
+          >Dashboard</button>
+        </form>
+        <p id="admin-gate-error" class="mt-2 hidden text-[11px] text-rose-400">Invalid password.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 左下フェイク購入トースト -->
+  <div
+    id="purchase-toast"
+    class="fixed bottom-4 left-4 z-40 flex max-w-xs items-center gap-3 rounded-2xl border border-pink-500/30 bg-[#140920]/95 p-3 shadow-2xl backdrop-blur"
+  >
+    <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-purple-500/20 text-xs font-black text-purple-200">VOLT</div>
+    <div class="min-w-0 flex-1 text-xs">
+      <div class="truncate font-semibold text-slate-200">C***3 purchased</div>
+      <div class="truncate font-bold text-white">Volt Roblox Executor</div>
+      <div class="text-[11px] text-pink-300">$15.99 • 1h ago</div>
+    </div>
+    <button id="close-purchase-toast" type="button" class="p-1 text-slate-400 hover:text-white" aria-label="Dismiss">✕</button>
+  </div>
+
+  <!-- 操作フィードバック用トースト -->
+  <div
+    id="action-toast"
+    class="pointer-events-none fixed right-4 bottom-4 z-50 translate-y-4 rounded-xl border border-pink-400/40 bg-[#1a0b29]/95 px-4 py-3 text-xs font-semibold text-white opacity-0 shadow-xl transition duration-200"
+  ></div>
+
+  <!-- 管理ダッシュボードモーダル -->
+  <div
+    id="admin-dashboard-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-3 backdrop-blur-md sm:p-6"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="admin-dashboard-title"
+  >
+    <div class="flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-pink-500/40 bg-[#10071a] shadow-2xl">
+      <!-- ヘッダー -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[#170a25] px-5 py-4">
+        <div>
+          <div class="text-[10px] font-bold uppercase tracking-widest text-pink-400">LOCAL PARODY ADMIN • SABALOVE</div>
+          <h2 id="admin-dashboard-title" class="display-title text-xl text-white sm:text-2xl">Sabajin Admin Dashboard</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="admin-reset-btn"
+            type="button"
+            class="rounded-xl border border-amber-400/40 bg-amber-500/15 px-3 py-2 text-xs font-bold text-amber-200 transition hover:bg-amber-500/25"
+          >Reset to Default</button>
+          <button
+            id="admin-lock-btn"
+            type="button"
+            class="rounded-xl border border-rose-400/40 bg-rose-500/15 px-3 py-2 text-xs font-bold text-rose-200 transition hover:bg-rose-500/25"
+          >Lock / Exit Admin</button>
+        </div>
+      </div>
+
+      <!-- タブバー -->
+      <div class="flex flex-wrap gap-2 border-b border-white/10 bg-[#0d0516] px-5 py-3 text-xs font-bold">
+        <button type="button" data-admin-tab="licenses" class="admin-tab-btn rounded-xl bg-[#ff2a9d] px-4 py-2 text-white">Licenses & Keys</button>
+        <button type="button" data-admin-tab="storefront" class="admin-tab-btn rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-slate-300 hover:text-white">Storefront Controls</button>
+        <button type="button" data-admin-tab="orders" class="admin-tab-btn rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-slate-300 hover:text-white">Issued Orders (<span id="admin-order-count">0</span>)</button>
+      </div>
+
+      <!-- コンテンツ領域 -->
+      <div class="flex-1 overflow-y-auto p-5 space-y-6">
+        <!-- タブ1: Licenses & Keys -->
+        <section id="admin-panel-licenses" class="space-y-6">
+          <!-- ライセンス追加フォーム -->
+          <div class="rounded-2xl border border-white/10 bg-black/35 p-4">
+            <h3 class="text-sm font-bold text-white">Add New License</h3>
+            <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-5">
+              <input id="new-lic-name" type="text" placeholder="License name (e.g. VIP Keys)" class="rounded-xl border border-white/15 bg-black/60 px-3 py-2 text-xs text-white" />
+              <input id="new-lic-price" type="number" step="0.01" min="0" placeholder="Price (9.99)" class="rounded-xl border border-white/15 bg-black/60 px-3 py-2 text-xs text-white" />
+              <input id="new-lic-stock" type="number" min="0" placeholder="Stock (10)" class="rounded-xl border border-white/15 bg-black/60 px-3 py-2 text-xs text-white" />
+              <select id="new-lic-status" class="rounded-xl border border-white/15 bg-black/60 px-3 py-2 text-xs text-white">
+                <option value="IN STOCK">IN STOCK</option>
+                <option value="Working">Working</option>
+                <option value="Sold out">Sold out</option>
+                <option value="Disabled">Disabled</option>
+              </select>
+              <button id="add-license-btn" type="button" class="btn-neon rounded-xl px-4 py-2 text-xs font-bold text-white">+ Add License</button>
+            </div>
+          </div>
+
+          <!-- 既存ライセンス編集一覧 -->
+          <div class="space-y-2.5">
+            <h3 class="text-sm font-bold text-white">Licenses (Auto-saved to localStorage)</h3>
+            <div id="admin-license-rows" class="space-y-2.5"></div>
+          </div>
+
+          <!-- キー生成・追加・一覧 -->
+          <div class="rounded-2xl border border-white/10 bg-black/35 p-4 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h3 class="text-sm font-bold text-white">Fake License Key Inventory</h3>
+              <div class="flex flex-wrap items-center gap-2">
+                <select id="key-license-select" class="rounded-xl border border-white/15 bg-black/60 px-3 py-2 text-xs text-white"></select>
+                <input id="custom-key-input" type="text" placeholder="Custom key (optional)" class="rounded-xl border border-white/15 bg-black/60 px-3 py-2 text-xs text-white" />
+                <button id="generate-key-btn" type="button" class="btn-neon rounded-xl px-3.5 py-2 text-xs font-bold text-white">Generate / Add Key</button>
+              </div>
+            </div>
+            <div id="admin-key-rows" class="divide-y divide-white/10 rounded-xl border border-white/10 bg-[#09040e]"></div>
+          </div>
+        </section>
+
+        <!-- タブ2: Storefront Controls -->
+        <section id="admin-panel-storefront" class="hidden space-y-4">
+          <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div>
+              <label class="block text-xs font-bold text-slate-300">Product Title</label>
+              <input id="ctrl-title" type="text" class="mt-1.5 w-full rounded-xl border border-white/15 bg-black/60 px-3.5 py-2.5 text-sm text-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300">Price Override (optional, e.g. $9.99 or blank for selected license)</label>
+              <input id="ctrl-price-override" type="text" placeholder="Auto from license" class="mt-1.5 w-full rounded-xl border border-white/15 bg-black/60 px-3.5 py-2.5 text-sm text-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300">Stock Badge</label>
+              <input id="ctrl-badge-stock" type="text" class="mt-1.5 w-full rounded-xl border border-white/15 bg-black/60 px-3.5 py-2.5 text-sm text-white" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-300">Status Badge</label>
+                <input id="ctrl-badge-status" type="text" class="mt-1.5 w-full rounded-xl border border-white/15 bg-black/60 px-3.5 py-2.5 text-sm text-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-300">Category Badge</label>
+                <input id="ctrl-badge-cat" type="text" class="mt-1.5 w-full rounded-xl border border-white/15 bg-black/60 px-3.5 py-2.5 text-sm text-white" />
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-300">Description (EN / JP only)</label>
+            <textarea id="ctrl-desc" rows="3" class="mt-1.5 w-full rounded-xl border border-white/15 bg-black/60 px-3.5 py-2.5 text-sm text-white"></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div>
+              <label class="block text-xs font-bold text-slate-300">Kira Bubble Message</label>
+              <input id="ctrl-kira" type="text" class="mt-1.5 w-full rounded-xl border border-white/15 bg-black/60 px-3.5 py-2.5 text-sm text-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300">Promo Banner Text</label>
+              <input id="ctrl-promo" type="text" class="mt-1.5 w-full rounded-xl border border-white/15 bg-black/60 px-3.5 py-2.5 text-sm text-white" />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-black/35 p-4">
+            <label class="flex items-center gap-2.5 text-xs font-bold text-slate-200">
+              <input id="ctrl-toast-enabled" type="checkbox" class="h-4 w-4 accent-pink-500" />
+              <span>Show Fake Purchase Toast</span>
+            </label>
+            <div class="flex items-center gap-2">
+              <button id="trigger-toast-btn" type="button" class="rounded-xl border border-pink-400/40 bg-pink-500/15 px-3.5 py-2 text-xs font-bold text-pink-200 hover:bg-pink-500/25">Trigger Purchase Toast</button>
+              <button id="save-storefront-btn" type="button" class="btn-neon rounded-xl px-4 py-2 text-xs font-bold text-white">Save Storefront</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- タブ3: Issued Orders -->
+        <section id="admin-panel-orders" class="hidden space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-white">Issued Fake Orders</h3>
+            <button id="clear-orders-btn" type="button" class="rounded-xl border border-rose-400/35 bg-rose-500/10 px-3 py-1.5 text-xs font-bold text-rose-200 hover:bg-rose-500/20">Clear Orders</button>
+          </div>
+          <div id="admin-order-rows" class="divide-y divide-white/10 rounded-xl border border-white/10 bg-[#09040e]"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- チェックアウトモーダル -->
+  <div
+    id="checkout-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="checkout-title"
+  >
+    <div class="w-full max-w-md rounded-2xl border border-pink-500/35 bg-[#12081c] p-6 shadow-2xl">
+      <div class="flex items-start justify-between">
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-widest text-pink-400">SECURE CHECKOUT (PARODY)</div>
+          <h2 id="checkout-title" class="display-title mt-1 text-2xl text-white">CHECKOUT</h2>
+        </div>
+        <button id="close-modal-btn" type="button" class="rounded-lg p-1.5 text-slate-400 hover:bg-white/10 hover:text-white" aria-label="Close">✕</button>
+      </div>
+
+      <!-- ステップ1: 入力 -->
+      <div id="checkout-form-view" class="mt-5 space-y-4">
+        <div>
+          <label for="checkout-email" class="block text-sm font-semibold text-white">Email address</label>
+          <p class="mt-0.5 text-xs text-slate-400">Your fake parody key is shown locally — nothing is sent.</p>
+          <input
+            id="checkout-email"
+            type="email"
+            value="test@example.com"
+            placeholder="Enter your email address"
+            class="mt-2.5 w-full rounded-xl border border-white/15 bg-black/50 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-pink-500 focus:outline-none"
+          />
+        </div>
+
+        <div class="rounded-xl border border-white/10 bg-black/35 p-3.5 text-xs text-slate-300">
+          <div class="flex justify-between">
+            <span>Item</span>
+            <span class="font-semibold text-white">Sabajin Roblox Script (<span id="modal-license">BETA Keys</span>)</span>
+          </div>
+          <div class="mt-1.5 flex justify-between">
+            <span>Quantity & Total</span>
+            <span class="font-bold text-pink-300"><span id="modal-qty">1</span> × $<span id="modal-unit">9.99</span> = $<span id="modal-total">9.99</span></span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 pt-1">
+          <button
+            id="cancel-checkout-btn"
+            type="button"
+            class="rounded-xl border border-white/15 bg-white/5 py-3 text-sm font-semibold text-slate-200 transition hover:bg-white/10"
+          >Cancel</button>
+          <button
+            id="continue-payment-btn"
+            type="button"
+            class="btn-neon rounded-xl py-3 text-sm font-bold text-white transition"
+          >Continue to Payment</button>
+        </div>
+      </div>
+
+      <!-- ステップ2: 完了レシート -->
+      <div id="checkout-receipt-view" class="mt-5 hidden space-y-4">
+        <div class="rounded-xl border border-emerald-400/35 bg-emerald-500/10 p-4">
+          <div class="text-xs font-bold uppercase tracking-wider text-emerald-300">Order Complete (Parody)</div>
+          <div class="mt-1 font-mono text-lg font-extrabold text-white" id="receipt-key">SABAJIN-FAKE-0000-笑笑</div>
+          <p class="mt-1 text-xs text-slate-300">偽物でーす笑笑 • Non-existent script delivered locally.</p>
+        </div>
+
+        <div class="space-y-1.5 rounded-xl border border-white/10 bg-black/40 p-4 text-xs text-slate-300">
+          <div class="flex justify-between"><span>Order ID</span><span id="receipt-order-id" class="font-mono text-white"></span></div>
+          <div class="flex justify-between"><span>Email</span><span id="receipt-email" class="text-white"></span></div>
+          <div class="flex justify-between"><span>License</span><span id="receipt-license" class="text-white"></span></div>
+          <div class="flex justify-between"><span>Quantity</span><span id="receipt-qty" class="text-white"></span></div>
+          <div class="flex justify-between"><span>Total (Fake)</span><span id="receipt-total" class="font-bold text-pink-300"></span></div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <button
+            id="download-receipt-btn"
+            type="button"
+            class="rounded-xl border border-pink-400/40 bg-pink-500/15 py-3 text-xs font-bold text-pink-200 transition hover:bg-pink-500/25"
+          >Download Fake Receipt (.txt)</button>
+          <button
+            id="close-receipt-btn"
+            type="button"
+            class="btn-neon rounded-xl py-3 text-xs font-bold text-white transition"
+          >Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * パロディストア＋Admin Dashboard（localStorage永続化・sabaloveゲート）を初期化する。
+     */
+    (function initSabajinParody() {
+      const STORAGE_KEY = 'sabajin_parody_state_v1';
+      const ADMIN_PASS = 'sabalove';
+
+      const DEFAULT_STATE = {
+        slide: 0,
+        totalSlides: 5,
+        selectedLicenseId: 'beta',
+        qty: 1,
+        cartCount: 1,
+        notified: false,
+        lastReceiptText: '',
+        adminUnlocked: false,
+        storefront: {
+          title: 'SABAJIN ROBLOX SCRIPT',
+          priceOverride: '',
+          badgeStock: 'IN STOCK',
+          badgeStatus: 'Working',
+          badgeCat: 'Roblox Script',
+          description: 'Sabajin Non existent script\n偽物でーす笑笑',
+          kiraMessage: "Your key shows up the second your payment clears, and it's emailed to you too.",
+          promoText: '🎁 Free WAVE key (1 day) with every new order from December 25, while supplies last. After you pay, open a ticket in our Discord with your order ID.',
+          toastEnabled: true,
+        },
+        licenses: [
+          { id: 'premium', name: 'Premium Keys', price: 7.49, stock: 0, status: 'Sold out' },
+          { id: 'beta', name: 'BETA Keys', price: 9.99, stock: 15, status: 'IN STOCK' },
+          { id: 'tester', name: 'Tester', price: 75.0, stock: 1, status: 'Working' },
+          { id: 'tokens', name: 'Tokens', price: 7.49, stock: 11, status: 'IN STOCK' },
+        ],
+        keys: [
+          { id: 'k1', code: 'SABAJIN-BETA-7741-笑笑', licenseName: 'BETA Keys', status: 'Active' },
+          { id: 'k2', code: 'SABAJIN-TEST-9001-笑笑', licenseName: 'Tester', status: 'Active' },
+        ],
+        orders: [],
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return structuredClone(DEFAULT_STATE);
+          const parsed = JSON.parse(raw);
+          return {
+            ...structuredClone(DEFAULT_STATE),
+            ...parsed,
+            storefront: { ...DEFAULT_STATE.storefront, ...(parsed.storefront || {}) },
+            licenses: Array.isArray(parsed.licenses) && parsed.licenses.length ? parsed.licenses : structuredClone(DEFAULT_STATE.licenses),
+            keys: Array.isArray(parsed.keys) ? parsed.keys : structuredClone(DEFAULT_STATE.keys),
+            orders: Array.isArray(parsed.orders) ? parsed.orders : [],
+          };
+        } catch (_) {
+          return structuredClone(DEFAULT_STATE);
+        }
+      }
+
+      let state = loadState();
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_) {}
+      }
+
+      function getSelectedLicense() {
+        return state.licenses.find((l) => l.id === state.selectedLicenseId) || state.licenses[0];
+      }
+
+      // 既存のUI要素へIDを付与して動的反映しやすくする
+      const titleEl = document.querySelector('h1.display-title');
+      const descPanelText = document.querySelector('#panel-desc .whitespace-pre-line');
+      const kiraTextEl = document.querySelector('#product .rounded-2xl.border.border-white\\/10.bg-\\[\\#12081c\\]\\/90 p');
+      const promoBannerEl = document.querySelector('#license-list')?.parentElement?.querySelector('.rounded-xl.border-pink-500\\/35');
+      const badgeRow = document.querySelector('#product .flex.flex-wrap.items-center.gap-2');
+      const purchaseToast = document.getElementById('purchase-toast');
+      const actionToast = document.getElementById('action-toast');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        if (!actionToast) return;
+        actionToast.textContent = msg;
+        actionToast.classList.remove('opacity-0', 'translate-y-4');
+        actionToast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          actionToast.classList.add('opacity-0', 'translate-y-4');
+          actionToast.classList.remove('opacity-100', 'translate-y-0');
+        }, 2600);
+      }
+
+      function renderStorefront() {
+        const sf = state.storefront;
+        const lic = getSelectedLicense();
+        if (titleEl) titleEl.textContent = sf.title || 'SABAJIN ROBLOX SCRIPT';
+        if (descPanelText) descPanelText.textContent = sf.description || 'Sabajin Non existent script\n偽物でーす笑笑';
+        if (kiraTextEl) kiraTextEl.textContent = sf.kiraMessage || '';
+        if (promoBannerEl) promoBannerEl.textContent = sf.promoText || '';
+
+        if (badgeRow) {
+          badgeRow.innerHTML = `
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-300">
+              <span class="h-2 w-2 rounded-full bg-emerald-400"></span>${escapeHtml(sf.badgeStock)}
+            </span>
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-cyan-500/35 bg-cyan-500/10 px-3 py-1 text-xs font-semibold text-cyan-300">
+              <span class="h-2 w-2 rounded-full bg-cyan-400"></span>${escapeHtml(sf.badgeStatus)}
+            </span>
+            <span class="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold text-slate-200">
+              ${escapeHtml(sf.badgeCat)}
+            </span>
+          `;
+        }
+
+        const priceDisplay = document.getElementById('price-display');
+        const licenseLabel = document.getElementById('license-label');
+        if (priceDisplay) {
+          priceDisplay.textContent = sf.priceOverride ? sf.priceOverride : `$${Number(lic.price).toFixed(2)}`;
+        }
+        if (licenseLabel) licenseLabel.textContent = lic.name;
+
+        const qtyValue = document.getElementById('qty-value');
+        if (qtyValue) qtyValue.textContent = String(state.qty);
+
+        const cartBadge = document.getElementById('cart-badge');
+        if (cartBadge) cartBadge.textContent = String(state.cartCount);
+
+        if (purchaseToast) {
+          purchaseToast.classList.toggle('hidden', !sf.toastEnabled);
+        }
+
+        renderLicenseList();
+        renderAdminGate();
+      }
+
+      function escapeHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      }
+
+      function renderLicenseList() {
+        const container = document.getElementById('license-list');
+        if (!container) return;
+        container.innerHTML = state.licenses.map((lic) => {
+          const disabled = lic.status === 'Sold out' || lic.status === 'Disabled' || lic.stock <= 0;
+          const selected = lic.id === state.selectedLicenseId && !disabled;
+          const stockText = lic.status === 'Sold out' || lic.stock <= 0 ? 'Sold out' : `${lic.stock} in stock`;
+          const stockColor = disabled ? 'text-rose-400' : lic.stock === 1 ? 'text-amber-300' : 'text-emerald-300';
+          return `
+            <button
+              type="button"
+              ${disabled ? 'disabled' : ''}
+              data-lic-id="${escapeHtml(lic.id)}"
+              class="license-option flex w-full items-center justify-between rounded-xl px-4 py-3 text-left transition ${
+                disabled
+                  ? 'cursor-not-allowed border border-white/10 bg-black/30 opacity-45'
+                  : selected
+                    ? 'border-2 border-[#ff2a9d] bg-[#ff2a9d]/10'
+                    : 'border border-white/10 bg-black/35 hover:border-pink-400/50'
+              }"
+            >
+              <div class="flex items-center gap-3">
+                <span class="flex h-4 w-4 items-center justify-center rounded-full ${selected ? 'border-2 border-[#ff2a9d]' : 'border border-slate-500'}">
+                  ${selected ? '<span class="h-2 w-2 rounded-full bg-[#ff2a9d]"></span>' : ''}
+                </span>
+                <div>
+                  <div class="text-sm font-bold text-white">${escapeHtml(lic.name)}</div>
+                  <div class="text-xs ${stockColor}">• ${escapeHtml(stockText)} (${escapeHtml(lic.status)})</div>
+                </div>
+              </div>
+              <span class="text-sm font-extrabold ${selected ? 'text-pink-300' : 'text-white'}">$${Number(lic.price).toFixed(2)}</span>
+            </button>
+          `;
+        }).join('');
+
+        container.querySelectorAll('.license-option:not([disabled])').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.selectedLicenseId = btn.dataset.licId;
+            saveState();
+            renderStorefront();
+          });
+        });
+      }
+
+      // カルーセル
+      const slides = Array.from(document.querySelectorAll('.slide-item'));
+      const thumbs = Array.from(document.querySelectorAll('.thumb-btn'));
+      const counter = document.getElementById('slide-counter');
+      function setSlide(index) {
+        state.slide = (index + state.totalSlides) % state.totalSlides;
+        slides.forEach((el, i) => el.classList.toggle('hidden', i !== state.slide));
+        thumbs.forEach((btn, i) => {
+          const active = i === state.slide;
+          btn.classList.toggle('border-2', active);
+          btn.classList.toggle('border-pink-500', active);
+          btn.classList.toggle('text-pink-200', active);
+          btn.classList.toggle('border', !active);
+          btn.classList.toggle('border-white/15', !active);
+          btn.classList.toggle('text-slate-300', !active);
+        });
+        if (counter) counter.textContent = `${state.slide + 1} / ${state.totalSlides}`;
+        saveState();
+      }
+      document.getElementById('prev-slide')?.addEventListener('click', () => setSlide(state.slide - 1));
+      document.getElementById('next-slide')?.addEventListener('click', () => setSlide(state.slide + 1));
+      thumbs.forEach((btn) => btn.addEventListener('click', () => setSlide(Number(btn.dataset.thumb || 0))));
+
+      // ナビ・通知・数量・カート
+      document.querySelectorAll('[data-toast]').forEach((el) => el.addEventListener('click', () => showToast(el.dataset.toast || 'Parody mode')));
+      document.getElementById('notify-btn')?.addEventListener('click', () => {
+        state.notified = !state.notified;
+        const label = document.getElementById('notify-label');
+        if (label) label.textContent = state.notified ? 'Notifying ✓' : 'Notify me';
+        saveState();
+        showToast(state.notified ? 'Kira DM alert enabled (fake)' : 'Alert cancelled');
+      });
+      document.getElementById('qty-minus')?.addEventListener('click', () => {
+        state.qty = Math.max(1, state.qty - 1);
+        saveState();
+        renderStorefront();
+      });
+      document.getElementById('qty-plus')?.addEventListener('click', () => {
+        state.qty = Math.min(99, state.qty + 1);
+        saveState();
+        renderStorefront();
+      });
+      document.getElementById('add-to-cart-btn')?.addEventListener('click', () => {
+        const lic = getSelectedLicense();
+        state.cartCount += state.qty;
+        saveState();
+        renderStorefront();
+        showToast(`Added ${state.qty} × ${lic.name} to cart (Parody)`);
+      });
+
+      // タブ切替（Description / Reviews）
+      const tabDesc = document.getElementById('tab-desc');
+      const tabReviews = document.getElementById('tab-reviews');
+      const panelDesc = document.getElementById('panel-desc');
+      const panelReviews = document.getElementById('panel-reviews');
+      tabDesc?.addEventListener('click', () => {
+        panelDesc?.classList.remove('hidden');
+        panelReviews?.classList.add('hidden');
+        tabDesc.classList.add('bg-[#ff2a9d]', 'text-white');
+        tabDesc.classList.remove('text-slate-300');
+        tabReviews?.classList.remove('bg-[#ff2a9d]', 'text-white');
+        tabReviews?.classList.add('text-slate-300');
+      });
+      tabReviews?.addEventListener('click', () => {
+        panelReviews?.classList.remove('hidden');
+        panelDesc?.classList.add('hidden');
+        tabReviews.classList.add('bg-[#ff2a9d]', 'text-white');
+        tabReviews.classList.remove('text-slate-300');
+        tabDesc?.classList.remove('bg-[#ff2a9d]', 'text-white');
+        tabDesc?.classList.add('text-slate-300');
+      });
+
+      document.getElementById('close-purchase-toast')?.addEventListener('click', () => {
+        state.storefront.toastEnabled = false;
+        saveState();
+        renderStorefront();
+      });
+
+      // チェックアウトモーダル
+      const modal = document.getElementById('checkout-modal');
+      const formView = document.getElementById('checkout-form-view');
+      const receiptView = document.getElementById('checkout-receipt-view');
+      function openCheckout() {
+        const lic = getSelectedLicense();
+        const total = (Number(lic.price) * state.qty).toFixed(2);
+        document.getElementById('modal-license').textContent = lic.name;
+        document.getElementById('modal-qty').textContent = String(state.qty);
+        document.getElementById('modal-unit').textContent = Number(lic.price).toFixed(2);
+        document.getElementById('modal-total').textContent = total;
+        formView?.classList.remove('hidden');
+        receiptView?.classList.add('hidden');
+        modal?.classList.remove('hidden');
+        modal?.classList.add('flex');
+      }
+      function closeCheckout() {
+        modal?.classList.add('hidden');
+        modal?.classList.remove('flex');
+      }
+      document.getElementById('buy-now-btn')?.addEventListener('click', openCheckout);
+      document.getElementById('header-cart-btn')?.addEventListener('click', openCheckout);
+      document.getElementById('header-key-btn')?.addEventListener('click', openCheckout);
+      document.getElementById('account-btn')?.addEventListener('click', () => showToast('Account: Guest_Parody_User'));
+      document.getElementById('search-btn')?.addEventListener('click', () => showToast('Search: Sabajin Roblox Script'));
+      document.getElementById('close-modal-btn')?.addEventListener('click', closeCheckout);
+      document.getElementById('cancel-checkout-btn')?.addEventListener('click', closeCheckout);
+      document.getElementById('close-receipt-btn')?.addEventListener('click', closeCheckout);
+      modal?.addEventListener('click', (e) => { if (e.target === modal) closeCheckout(); });
+
+      document.getElementById('continue-payment-btn')?.addEventListener('click', () => {
+        const lic = getSelectedLicense();
+        const email = (document.getElementById('checkout-email')?.value || 'test@example.com').trim() || 'test@example.com';
+        const activeKey = state.keys.find((k) => k.status === 'Active' && k.licenseName === lic.name);
+        const keyCode = activeKey ? activeKey.code : `SABAJIN-FAKE-${Math.floor(1000 + Math.random() * 9000)}-笑笑`;
+        if (activeKey) activeKey.status = 'Redeemed';
+        if (lic.stock > 0) lic.stock -= 1;
+        if (lic.stock === 0) lic.status = 'Sold out';
+
+        const orderId = `PARODY-${Date.now().toString().slice(-6)}`;
+        const total = `$${(Number(lic.price) * state.qty).toFixed(2)}`;
+        state.orders.unshift({ id: orderId, email, license: lic.name, qty: state.qty, total, key: keyCode, at: new Date().toLocaleString() });
+
+        document.getElementById('receipt-key').textContent = keyCode;
+        document.getElementById('receipt-order-id').textContent = orderId;
+        document.getElementById('receipt-email').textContent = email;
+        document.getElementById('receipt-license').textContent = lic.name;
+        document.getElementById('receipt-qty').textContent = String(state.qty);
+        document.getElementById('receipt-total').textContent = total;
+        state.lastReceiptText = [
+          '=== SABAJIN PARODY RECEIPT (FAKE) ===',
+          `Order ID: ${orderId}`,
+          `Key: ${keyCode}`,
+          `Email: ${email}`,
+          `License: ${lic.name}`,
+          `Quantity: ${state.qty}`,
+          `Total: ${total}`,
+          'Description: Sabajin Non existent script / 偽物でーす笑笑',
+        ].join('\n');
+
+        saveState();
+        renderStorefront();
+        renderAdminDashboard();
+        formView?.classList.add('hidden');
+        receiptView?.classList.remove('hidden');
+        showToast('Fake order complete! 偽物でーす笑笑');
+      });
+
+      document.getElementById('download-receipt-btn')?.addEventListener('click', () => {
+        try {
+          const blob = new Blob([state.lastReceiptText || 'Sabajin Fake Receipt'], { type: 'text/plain;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'sabajin-fake-receipt.txt';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast('Downloaded sabajin-fake-receipt.txt');
+        } catch (_) {
+          showToast('Download unavailable in preview');
+        }
+      });
+
+      // Admin Gate & Dashboard
+      const adminModal = document.getElementById('admin-dashboard-modal');
+      const gateForm = document.getElementById('admin-gate-form');
+      const gateInput = document.getElementById('admin-password-input');
+      const gateError = document.getElementById('admin-gate-error');
+      const gateStatus = document.getElementById('admin-gate-status');
+      const openAdminBtn = document.getElementById('open-admin-panel-btn');
+
+      function renderAdminGate() {
+        if (gateStatus) gateStatus.textContent = state.adminUnlocked ? 'Unlocked' : 'Locked';
+        if (openAdminBtn) openAdminBtn.classList.toggle('hidden', !state.adminUnlocked);
+      }
+
+      function openAdminDashboard() {
+        renderAdminDashboard();
+        adminModal?.classList.remove('hidden');
+        adminModal?.classList.add('flex');
+      }
+
+      function closeAdminDashboard() {
+        adminModal?.classList.add('hidden');
+        adminModal?.classList.remove('flex');
+      }
+
+      gateForm?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const entered = (gateInput?.value || '').trim();
+        if (entered === ADMIN_PASS) {
+          state.adminUnlocked = true;
+          gateError?.classList.add('hidden');
+          if (gateInput) gateInput.value = '';
+          saveState();
+          renderAdminGate();
+          openAdminDashboard();
+          showToast('Admin unlocked (sabalove)');
+        } else {
+          gateError?.classList.remove('hidden');
+          showToast('Wrong password');
+        }
+      });
+
+      openAdminBtn?.addEventListener('click', openAdminDashboard);
+      document.getElementById('admin-lock-btn')?.addEventListener('click', () => {
+        state.adminUnlocked = false;
+        saveState();
+        renderAdminGate();
+        closeAdminDashboard();
+        showToast('Admin locked');
+      });
+
+      document.getElementById('admin-reset-btn')?.addEventListener('click', () => {
+        const unlocked = state.adminUnlocked;
+        state = structuredClone(DEFAULT_STATE);
+        state.adminUnlocked = unlocked;
+        saveState();
+        setSlide(0);
+        renderStorefront();
+        renderAdminDashboard();
+        showToast('Reset to default parody state');
+      });
+
+      // Admin タブ切替
+      document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const tab = btn.dataset.adminTab;
+          document.querySelectorAll('.admin-tab-btn').forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('bg-[#ff2a9d]', active);
+            b.classList.toggle('text-white', active);
+            b.classList.toggle('border', !active);
+            b.classList.toggle('border-white/10', !active);
+            b.classList.toggle('bg-white/5', !active);
+            b.classList.toggle('text-slate-300', !active);
+          });
+          document.getElementById('admin-panel-licenses')?.classList.toggle('hidden', tab !== 'licenses');
+          document.getElementById('admin-panel-storefront')?.classList.toggle('hidden', tab !== 'storefront');
+          document.getElementById('admin-panel-orders')?.classList.toggle('hidden', tab !== 'orders');
+        });
+      });
+
+      function renderAdminDashboard() {
+        // ライセンス行
+        const licRows = document.getElementById('admin-license-rows');
+        const keySelect = document.getElementById('key-license-select');
+        if (licRows) {
+          licRows.innerHTML = state.licenses.map((lic, idx) => `
+            <div class="grid grid-cols-1 items-center gap-2 rounded-xl border border-white/10 bg-black/40 p-3 sm:grid-cols-6">
+              <input data-lic-idx="${idx}" data-field="name" value="${escapeHtml(lic.name)}" class="rounded-lg border border-white/15 bg-black/60 px-2.5 py-1.5 text-xs text-white" />
+              <input data-lic-idx="${idx}" data-field="price" type="number" step="0.01" value="${lic.price}" class="rounded-lg border border-white/15 bg-black/60 px-2.5 py-1.5 text-xs text-white" />
+              <input data-lic-idx="${idx}" data-field="stock" type="number" min="0" value="${lic.stock}" class="rounded-lg border border-white/15 bg-black/60 px-2.5 py-1.5 text-xs text-white" />
+              <select data-lic-idx="${idx}" data-field="status" class="rounded-lg border border-white/15 bg-black/60 px-2.5 py-1.5 text-xs text-white">
+                ${['IN STOCK', 'Working', 'Sold out', 'Disabled'].map((st) => `<option value="${st}" ${lic.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+              </select>
+              <button data-lic-select="${escapeHtml(lic.id)}" type="button" class="rounded-lg border border-pink-400/40 bg-pink-500/15 px-2.5 py-1.5 text-xs font-bold text-pink-200">Select</button>
+              <button data-lic-del="${idx}" type="button" class="rounded-lg border border-rose-400/35 bg-rose-500/10 px-2.5 py-1.5 text-xs font-bold text-rose-200">Delete</button>
+            </div>
+          `).join('');
+
+          licRows.querySelectorAll('input, select').forEach((el) => {
+            el.addEventListener('change', () => {
+              const idx = Number(el.dataset.licIdx);
+              const field = el.dataset.field;
+              if (!state.licenses[idx]) return;
+              if (field === 'price') state.licenses[idx].price = Math.max(0, Number(el.value || 0));
+              else if (field === 'stock') state.licenses[idx].stock = Math.max(0, parseInt(el.value || '0', 10));
+              else state.licenses[idx][field] = el.value;
+              saveState();
+              renderStorefront();
+            });
+          });
+
+          licRows.querySelectorAll('[data-lic-select]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              state.selectedLicenseId = btn.dataset.licSelect;
+              saveState();
+              renderStorefront();
+              showToast('Selected license updated');
+            });
+          });
+
+          licRows.querySelectorAll('[data-lic-del]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              if (state.licenses.length <= 1) return showToast('Keep at least 1 license');
+              const idx = Number(btn.dataset.licDel);
+              const removed = state.licenses.splice(idx, 1)[0];
+              if (state.selectedLicenseId === removed?.id) state.selectedLicenseId = state.licenses[0].id;
+              saveState();
+              renderStorefront();
+              renderAdminDashboard();
+            });
+          });
+        }
+
+        if (keySelect) {
+          keySelect.innerHTML = state.licenses.map((l) => `<option value="${escapeHtml(l.name)}">${escapeHtml(l.name)}</option>`).join('');
+        }
+
+        // キー一覧
+        const keyRows = document.getElementById('admin-key-rows');
+        if (keyRows) {
+          keyRows.innerHTML = state.keys.length
+            ? state.keys.map((k) => `
+              <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-xs">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span class="font-mono font-bold text-emerald-300">${escapeHtml(k.code)}</span>
+                  <span class="rounded bg-white/10 px-2 py-0.5 text-slate-300">${escapeHtml(k.licenseName)}</span>
+                  <span class="text-pink-300">${escapeHtml(k.status)}</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button data-copy-key="${escapeHtml(k.code)}" type="button" class="rounded border border-white/15 px-2.5 py-1 text-slate-200 hover:border-pink-400">Copy</button>
+                  <button data-del-key="${escapeHtml(k.id)}" type="button" class="rounded border border-rose-400/35 px-2.5 py-1 text-rose-200 hover:bg-rose-500/20">Revoke</button>
+                </div>
+              </div>
+            `).join('')
+            : '<div class="px-4 py-4 text-xs text-slate-500">No keys yet. Generate one above.</div>';
+
+          keyRows.querySelectorAll('[data-copy-key]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const code = btn.dataset.copyKey || '';
+              try {
+                const ta = document.createElement('textarea');
+                ta.value = code;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                ta.remove();
+              } catch (_) {}
+              showToast(`Copied: ${code}`);
+            });
+          });
+
+          keyRows.querySelectorAll('[data-del-key]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              state.keys = state.keys.filter((k) => k.id !== btn.dataset.delKey);
+              saveState();
+              renderAdminDashboard();
+            });
+          });
+        }
+
+        // Storefront 入力同期
+        const sf = state.storefront;
+        document.getElementById('ctrl-title').value = sf.title;
+        document.getElementById('ctrl-price-override').value = sf.priceOverride;
+        document.getElementById('ctrl-badge-stock').value = sf.badgeStock;
+        document.getElementById('ctrl-badge-status').value = sf.badgeStatus;
+        document.getElementById('ctrl-badge-cat').value = sf.badgeCat;
+        document.getElementById('ctrl-desc').value = sf.description;
+        document.getElementById('ctrl-kira').value = sf.kiraMessage;
+        document.getElementById('ctrl-promo').value = sf.promoText;
+        document.getElementById('ctrl-toast-enabled').checked = Boolean(sf.toastEnabled);
+
+        // 注文一覧
+        const orderCount = document.getElementById('admin-order-count');
+        if (orderCount) orderCount.textContent = String(state.orders.length);
+        const orderRows = document.getElementById('admin-order-rows');
+        if (orderRows) {
+          orderRows.innerHTML = state.orders.length
+            ? state.orders.map((o) => `
+              <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-xs">
+                <div>
+                  <span class="font-mono font-bold text-white">${escapeHtml(o.id)}</span>
+                  <span class="ml-2 text-slate-400">${escapeHtml(o.email)}</span>
+                  <span class="ml-2 text-pink-300">${escapeHtml(o.license)} × ${o.qty} (${escapeHtml(o.total)})</span>
+                </div>
+                <div class="font-mono text-emerald-300">${escapeHtml(o.key)}</div>
+              </div>
+            `).join('')
+            : '<div class="px-4 py-4 text-xs text-slate-500">No fake orders issued yet.</div>';
+        }
+      }
+
+      document.getElementById('add-license-btn')?.addEventListener('click', () => {
+        const name = (document.getElementById('new-lic-name')?.value || '').trim();
+        const price = Math.max(0, Number(document.getElementById('new-lic-price')?.value || 9.99));
+        const stock = Math.max(0, parseInt(document.getElementById('new-lic-stock')?.value || '10', 10));
+        const status = document.getElementById('new-lic-status')?.value || 'IN STOCK';
+        if (!name) return showToast('Enter a license name');
+        state.licenses.push({ id: `lic-${Date.now()}`, name, price, stock, status });
+        document.getElementById('new-lic-name').value = '';
+        saveState();
+        renderStorefront();
+        renderAdminDashboard();
+        showToast(`Added license: ${name}`);
+      });
+
+      document.getElementById('generate-key-btn')?.addEventListener('click', () => {
+        const licenseName = document.getElementById('key-license-select')?.value || 'BETA Keys';
+        const custom = (document.getElementById('custom-key-input')?.value || '').trim();
+        const code = custom || `SABAJIN-${Math.random().toString(36).slice(2, 6).toUpperCase()}-${Math.floor(1000 + Math.random() * 9000)}-笑笑`;
+        state.keys.unshift({ id: `k-${Date.now()}`, code, licenseName, status: 'Active' });
+        if (document.getElementById('custom-key-input')) document.getElementById('custom-key-input').value = '';
+        saveState();
+        renderAdminDashboard();
+        showToast(`Key added: ${code}`);
+      });
+
+      document.getElementById('save-storefront-btn')?.addEventListener('click', () => {
+        state.storefront = {
+          title: (document.getElementById('ctrl-title')?.value || '').trim() || 'SABAJIN ROBLOX SCRIPT',
+          priceOverride: (document.getElementById('ctrl-price-override')?.value || '').trim(),
+          badgeStock: (document.getElementById('ctrl-badge-stock')?.value || '').trim() || 'IN STOCK',
+          badgeStatus: (document.getElementById('ctrl-badge-status')?.value || '').trim() || 'Working',
+          badgeCat: (document.getElementById('ctrl-badge-cat')?.value || '').trim() || 'Roblox Script',
+          description: document.getElementById('ctrl-desc')?.value || 'Sabajin Non existent script\n偽物でーす笑笑',
+          kiraMessage: document.getElementById('ctrl-kira')?.value || '',
+          promoText: document.getElementById('ctrl-promo')?.value || '',
+          toastEnabled: Boolean(document.getElementById('ctrl-toast-enabled')?.checked),
+        };
+        saveState();
+        renderStorefront();
+        showToast('Storefront saved to localStorage');
+      });
+
+      document.getElementById('trigger-toast-btn')?.addEventListener('click', () => {
+        state.storefront.toastEnabled = true;
+        saveState();
+        renderStorefront();
+        showToast('Fake purchase toast triggered');
+      });
+
+      document.getElementById('clear-orders-btn')?.addEventListener('click', () => {
+        state.orders = [];
+        saveState();
+        renderAdminDashboard();
+        showToast('Orders cleared');
+      });
+
+      // 初期描画
+      setSlide(state.slide);
+      renderStorefront();
+    })();
+  </script>
+</body>
+</html>
